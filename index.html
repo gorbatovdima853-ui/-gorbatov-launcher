@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GORBATOV LAUNCHER — Официальный сайт | Purple Edition</title>
+    <style>
+        :root {
+            --bg-dark: #06050a;
+            --bg-card: #100d1c;
+            --bg-card-hover: #171229;
+            --border: #271f47;
+            --accent: #9333ea;
+            --accent-bright: #d946ef;
+            --accent-glow: rgba(147, 51, 234, 0.45);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(147, 51, 234, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(217, 70, 239, 0.14) 0%, transparent 45%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        header {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 24px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: #190e36;
+            border: 2px solid var(--accent-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #e879f9;
+            letter-spacing: 1.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-btn {
+            background: rgba(147, 51, 234, 0.15);
+            border: 1px solid var(--accent);
+            color: #f3e8ff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .nav-btn:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .hero {
+            max-width: 1180px;
+            margin: 40px auto 70px;
+            padding: 0 28px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #221345;
+            border: 1px solid var(--accent-bright);
+            color: #f5d0fe;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(217, 70, 239, 0.25);
+        }
+
+        .hero h2 {
+            font-size: 52px;
+            line-height: 1.1;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 30%, #e879f9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            max-width: 520px;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #9333ea, #c026d3);
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 18px 34px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px var(--accent-glow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 38px rgba(217, 70, 239, 0.6);
+        }
+
+        .meta-info {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .meta-info strong {
+            color: var(--success);
+        }
+
+        /* Мокап окна лаунчера */
+        .mockup {
+            background: #0b0914;
+            border: 1px solid #38286b;
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(147, 51, 234, 0.22);
+            position: relative;
+        }
+
+        .mockup-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #271f47;
+        }
+
+        .dot.p { background: #c084fc; }
+
+        .mockup-body {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 14px;
+            height: 270px;
+        }
+
+        .m-side {
+            background: #110e1e;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .m-item {
+            height: 28px;
+            border-radius: 8px;
+            background: #18142b;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .m-item.active {
+            background: #251a47;
+            color: #fff;
+            border-left: 3px solid #d946ef;
+        }
+
+        .m-main {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .m-banner {
+            flex: 1;
+            border-radius: 14px;
+            background: linear-gradient(125deg, #3b1278, #140d29);
+            border: 1px solid #4c2889;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .m-banner h4 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .m-banner p {
+            font-size: 11px;
+            color: #cbd5e1;
+            margin: 0;
+        }
+
+        .m-dock {
+            background: #110e1e;
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .m-play {
+            background: #9333ea;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .section {
+            max-width: 1180px;
+            margin: 0 auto 80px;
+            padding: 0 28px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .section-title h3 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .grid-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 26px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #1c1536;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        .card h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .step-num {
+            font-size: 13px;
+            font-weight: 800;
+            color: #e879f9;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        footer {
+            border-top: 1px solid #19142e;
+            padding: 32px 28px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 860px) {
+            .hero { grid-template-columns: 1fr; text-align: center; }
+            .hero p { margin: 0 auto 28px; }
+            .cta-group { justify-content: center; }
+            .steps { grid-template-columns: 1fr; }
+            nav a:not(.nav-btn) { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <!-- Фиолетовый улыбающийся банан SVG -->
+                <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+                    <path d="M48 10C52 26 44 46 22 52C14 54 8 50 8 46C18 46 32 36 38 14C39 10 44 8 48 10Z" fill="#E879F9" stroke="#F5D0FE" stroke-width="2"/>
+                    <path d="M45 8L50 6L52 11L47 13Z" fill="#6B21A8"/>
+                    <circle cx="34" cy="31" r="2.2" fill="#090514"/>
+                    <circle cx="40" cy="35" r="2.2" fill="#090514"/>
+                    <path d="M31 36C33 40 38 41 41 38" stroke="#090514" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="logo-text">
+                <h1>GORBATOV</h1>
+                <span>PURPLE EDITION</span>
+            </div>
+        </a>
+        <nav>
+            <a href="#features">Возможности</a>
+            <a href="#install">Как установить</a>
+            <a href="#download" class="nav-btn">Скачать .EXE</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="download">
+        <div>
+            <div class="badge">🟣 ВЕРСИЯ 2.0 • PURPLE EDITION</div>
+            <h2>Новый уровень твоего Minecraft</h2>
+            <p>Быстрый и легкий лаунчер для Java Edition в неоново-фиолетовом стиле. Встроенная установка скинов без лицензии, менеджер модов и максимальный буст FPS.</p>
+            <div class="cta-group">
+                <!-- ВСТАВЬ СЮДА СВОЮ ССЫЛКУ НА СКАЧИВАНИЕ ВМЕСТО # -->
+                <a href="https://github.com/ТВОЙ_НИК/gorbatov-launcher/releases/latest" class="btn-download" target="_blank">
+                    <span>⬇</span> Скачать для Windows (x64)
+                </a>
+                <div class="meta-info">
+                    <strong>● Бесплатно</strong> • Windows 10 / 11<br>
+                    Без рекламы и вирусов
+                </div>
+            </div>
+        </div>
+
+        <div class="mockup">
+            <div class="mockup-top">
+                <div class="dot p"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <span style="font-size: 11px; color: #94a3b8; margin-left: 6px; font-weight: 600;">GORBATOV LAUNCHER • PURPLE EDITION</span>
+            </div>
+            <div class="mockup-body">
+                <div class="m-side">
+                    <div class="m-item active">▶ Играть</div>
+                    <div class="m-item">📦 Версии</div>
+                    <div class="m-item">👤 Мой скин</div>
+                    <div class="m-item">🧩 Моды</div>
+                    <div class="m-item">⚙ Настройки</div>
+                </div>
+                <div class="m-main">
+                    <div class="m-banner">
+                        <h4>Твой идеальный Minecraft</h4>
+                        <p>Banana Engine Ultra • Boost FPS • Свои скины и шейдеры в 1 клик</p>
+                    </div>
+                    <div class="m-dock">
+                        <div>
+                            <div style="font-size: 11px; font-weight: 700;">Minecraft Java 1.20.4</div>
+                            <div style="font-size: 10px; color: #10b981;">● Готов к запуску</div>
+                        </div>
+                        <div class="m-play">▶ ИГРАТЬ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <div class="section-title">
+            <h3>Почему Gorbatov Launcher — имба?</h3>
+            <p>Всё, что нужно для комфортной игры, собрано в одном окне</p>
+        </div>
+        <div class="grid-features">
+            <div class="card">
+                <div class="card-icon">🚀</div>
+                <h4>Движок BananaBoost</h4>
+                <p>Оптимизированные параметры запуска Java и гибкая настройка ОЗУ от 2 до 16 ГБ для плавного FPS без фризов.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">👤</div>
+                <h4>Свой скин в 1 клик</h4>
+                <p>Загрузи любой .PNG скин с предпросмотром — лаунчер сам встроит его в игру даже без лицензионного аккаунта.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🧩</div>
+                <h4>Моды и Шейдеры</h4>
+                <p>Удобный менеджер дополнений: добавляй моды, шейдеры и ресурспаки прямо из окна лаунчера без копания в папках.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📦</div>
+                <h4>Все версии Java</h4>
+                <p>Полная база официальных релизов от легендарной PvP-классики 1.8.9 до самых свежих обновлений игры.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="install">
+        <div class="section-title">
+            <h3>Как начать играть за 1 минуту</h3>
+            <p>Никаких сложных установок и регистраций</p>
+        </div>
+        <div class="steps">
+            <div class="card">
+                <div class="step-num">Шаг 01</div>
+                <h4>Скачай файл</h4>
+                <p>Нажми кнопку «Скачать для Windows» выше и сохрани файл Gorbatov Launcher.exe в любое удобное место.</p>
+            </div>
+            <div class="card">
+                <div class="step-num">Шаг 02</div>
+                <h4>Выбери ник и скин</h4>
+                <p>Запусти лаунчер, впиши свой игровой никнейм, выбери нужную версию Minecraft и при желании загрузи скин.</p>
+            </div>
+            <div class="card">
+                <div class="step-num">Шаг 03</div>
+                <h4>Жми «Играть»</h4>
+                <p>Лаунчер сам скачает все необходимые файлы игры и нужную версию Java, после чего сразу запустит Minecraft.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 GORBATOV LAUNCHER • Purple Edition. Все права на игру Minecraft принадлежат Mojang Studios.
+    </footer>
+
+</body>
+</html>
